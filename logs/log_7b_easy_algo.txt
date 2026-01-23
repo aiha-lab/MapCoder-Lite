@@ -1,0 +1,788 @@
+Algorithm 1:
+==================================================
+The algorithm used to solve the original problem is **Dynamic Programming**.
+
+### Tutorial on Dynamic Programming
+
+Dynamic Programming (DP) is a method for solving complex problems by breaking them down into simpler subproblems and utilizing the fact that the optimal solution to the overall problem depends upon the optimal solution to its subproblems. Here’s a high-level guide on how to apply DP to solve problems:
+
+1. **Identify the Subproblems**: Break the problem into smaller subproblems that can be solved independently. For instance, in the palindrome problem, the subproblem could be finding the minimum deletions required for substrings of different lengths.
+
+2. **Define the State**: Define what the state of your DP table means. Typically, the state is represented by a variable or a combination of variables that capture the essence of the subproblem. For example, in the palindrome problem, the state could be `dp[i][j]`, representing the minimum deletions required to make the substring `s[i:j+1]` a palindrome.
+
+3. **Base Cases**: Determine the base cases for your DP table. These are the simplest subproblems that can be solved directly. For example, in the palindrome problem, `dp[i][i] = 0` because a single character is already a palindrome.
+
+4. **Recursive Relation**: Formulate a recursive relation that defines how to compute the state of a subproblem based on the states of its sub-subproblems. For the palindrome problem, the relation would be `dp[i][j] = dp[i+1][j-1] + 1` if `s[i] != s[j]`, otherwise `dp[i][j] = dp[i+1][j-1]`.
+
+5. **Fill the DP Table**: Use a nested loop to fill the DP table according to the recursive relation. Start from the smallest subproblems and work your way up to the largest subproblem.
+
+6. **Optimize Space**: Depending on the problem, you might be able to optimize the space complexity by using a 1D array instead of a 2D array, especially if the problem only requires the previous state to compute the current state.
+
+7. **Return the Result**: Once the DP table is filled, the result will typically be found in the state that corresponds to the entire problem. For the palindrome problem, the result would be `dp[0][len(s)-1]`.
+
+By following these steps, you can systematically apply dynamic programming to solve a wide range of optimization and counting problems.
+
+
+Algorithm 2:
+==================================================
+The algorithm used to solve the original problem is **Brute-force**.
+
+### Tutorial on Brute-force Algorithm
+
+#### Overview
+Brute-force algorithms are straightforward and often involve checking all possible solutions to a problem. They are typically simple to implement but may not be efficient for large inputs due to their high time complexity.
+
+#### Steps to Implement Brute-force Algorithms
+1. **Understand the Problem**: Clearly define what the problem is asking and what the expected output should be.
+2. **Generate All Possible Solutions**: List out all potential solutions to the problem.
+3. **Check Each Solution**: Evaluate each solution to see if it meets the criteria defined in the problem statement.
+4. **Select the Best Solution**: Choose the best solution based on the problem requirements.
+
+#### Example Application
+For the original problem, the brute-force approach would involve generating all possible pairs \((x, y)\) and checking if \(H(x, y) = r\). However, since the range of \(r\) is up to \(10^{12}\), this approach is impractical due to the large number of pairs to check.
+
+#### Efficiency Considerations
+- **Time Complexity**: Brute-force algorithms often have a time complexity of \(O(n^k)\) where \(n\) is the size of the input and \(k\) is the number of dimensions or choices.
+- **Space Complexity**: The space complexity depends on how many solutions need to be stored during the process.
+
+#### When to Use Brute-force
+- When the problem size is small enough to allow checking all possibilities.
+- As a baseline to compare more efficient algorithms against.
+
+By understanding these principles, you can apply the brute-force method effectively in simpler scenarios and recognize when more sophisticated algorithms are needed for larger or more complex problems.
+
+Algorithm 3:
+==================================================
+The algorithm used to solve the original problem (minimum weight triangulation of a polygon) is **Dynamic Programming**.
+
+### Tutorial on Dynamic Programming
+
+Dynamic Programming (DP) is a method for solving complex problems by breaking them down into simpler subproblems and storing the results of these subproblems to avoid redundant calculations. Here’s a high-level guide on how to apply DP to solve problems like the minimum weight triangulation of a polygon:
+
+1. **Define the State**: Identify what information you need to keep track of to solve the problem. For the polygon triangulation problem, the state could be the minimum weight of triangulating a polygon with vertices from `i` to `j`.
+
+2. **Base Case**: Determine the simplest case(s) of the problem. For a polygon with 3 vertices, the minimum weight is simply the product of the labels of those vertices.
+
+3. **Recursive Relation**: Formulate a relation between the states. For the polygon triangulation problem, the minimum weight of triangulating a polygon from `i` to `j` can be expressed in terms of the minimum weights of smaller polygons formed by choosing a diagonal.
+
+4. **Memoization or Tabulation**: Store the results of subproblems to avoid recomputation. This can be done using a table (tabulation) or by storing the results in a dictionary (memoization).
+
+5. **Optimization**: Ensure that the solution is efficient by considering the time complexity. For the polygon triangulation problem, the time complexity is \(O(n^2)\), which is feasible for \(n \leq 500\).
+
+By following these steps, you can effectively use dynamic programming to solve a wide range of optimization problems, including the minimum weight triangulation of a polygon.
+
+Algorithm 4:
+==================================================
+The algorithm used to solve the original problem is **Dynamic Programming**.
+
+### Tutorial on Dynamic Programming
+
+Dynamic Programming (DP) is a method for solving complex problems by breaking them down into simpler subproblems and storing the results of these subproblems to avoid redundant calculations. This technique is particularly useful when the problem exhibits the properties of **optimal substructure** and **overlapping subproblems**.
+
+#### Key Concepts:
+1. **Optimal Substructure**: The optimal solution to the problem can be constructed from optimal solutions to its subproblems.
+2. **Overlapping Subproblems**: The same subproblems are solved multiple times in a recursive approach, which can be optimized using memoization or tabulation.
+
+#### Steps to Solve DP Problems:
+1. **Define the State**: Identify what information is needed to make a decision at each step. This is often represented as a state variable.
+2. **Base Cases**: Determine the simplest cases where the answer is known without further computation.
+3. **Recursive Relation**: Formulate a relation between the current state and previous states.
+4. **Memoization or Tabulation**: Store the results of subproblems to avoid redundant calculations.
+5. **Initialization**: Set up the initial conditions for the DP table.
+6. **Compute the Solution**: Fill the DP table according to the recursive relation.
+7. **Extract the Result**: Retrieve the final answer from the DP table.
+
+#### Example Application:
+For the original problem, we can define the state as the current value of \( n \) and whether it's Mahmoud's or Ehab's turn. The base case would be when \( n = 0 \), where the current player loses. The recursive relation would consider the possible moves based on the parity of the current player's turn.
+
+By following these steps, you can effectively apply dynamic programming to solve a wide range of optimization problems.
+
+Algorithm 5:
+==================================================
+The algorithm for solving the original problem involves using the Greatest Common Divisor (GCD) and Least Common Multiple (LCM) properties. Here is a high-level tutorial on how to approach such problems:
+
+### Tutorial: Using GCD and LCM Properties
+
+#### Step-by-Step Approach:
+1. **Understand the Relationship Between GCD and LCM**:
+   - The product of two numbers \(a\) and \(b\) is equal to the product of their GCD and LCM: \(a \times b = \text{GCD}(a, b) \times \text{LCM}(a, b)\).
+
+2. **Formulate the Problem**:
+   - Given \(x\) and \(y\), we need to find pairs \((a, b)\) such that \(\text{GCD}(a, b) = x\) and \(\text{LCM}(a, b) = y\).
+   - From the relationship, we get \(a \times b = x \times y\).
+
+3. **Factorization**:
+   - Factorize \(x \times y\) into its prime factors.
+   - Since \(\text{GCD}(a, b) = x\), \(a\) and \(b\) must include all the prime factors of \(x\) in their factorization.
+
+4. **Distribute Factors**:
+   - Distribute the remaining factors between \(a\) and \(b\) such that their GCD remains \(x\).
+   - Ensure that the LCM of \(a\) and \(b\) equals \(y\).
+
+5. **Count Valid Pairs**:
+   - Count the number of valid pairs \((a, b)\) that satisfy the conditions within the given range \([l, r]\).
+
+6. **Optimization**:
+   - Use efficient factorization and counting techniques to handle large inputs within the time limit.
+
+By following these steps, you can systematically approach problems involving GCD and LCM properties.
+
+Algorithm 6:
+==================================================
+The algorithm used to solve the original problem is **Greedy**.
+
+### Tutorial on Greedy Algorithms
+
+A greedy algorithm makes the locally optimal choice at each step with the hope of finding a global optimum. Here’s how to apply it to the problem of forming a triangle:
+
+1. **Understand the Problem**: The goal is to minimize the time needed to make three sticks of given lengths into a triangle. A triangle can be formed if the sum of the lengths of any two sides is greater than the length of the third side.
+
+2. **Identify the Greedy Choice**: At each step, choose the smallest stick and increment its length. This ensures that the smallest stick is always the limiting factor in forming a triangle.
+
+3. **Formulate the Solution**:
+   - Sort the lengths of the sticks.
+   - Increment the smallest stick until the triangle inequality condition is satisfied.
+   - Calculate the total number of increments needed.
+
+4. **Implementation Steps**:
+   - Read the input lengths of the sticks.
+   - Sort the lengths.
+   - Determine the number of increments needed for the smallest stick to satisfy the triangle inequality.
+   - Output the result.
+
+### Example:
+Given sticks of lengths 2, 5, and 3:
+- Sort the lengths: [2, 3, 5]
+- Increment the smallest stick (2) until it satisfies the triangle inequality:
+  - After 1 increment: [3, 3, 5] (3+3 > 5)
+- Total increments needed: 1
+
+This approach ensures that the solution is optimal by always making the best local choice at each step, which leads to the global optimum.
+
+Algorithm 7:
+==================================================
+The algorithm used to solve the original problem is **Brute-force**.
+
+### Tutorial on Brute-force Algorithm
+
+#### Overview
+Brute-force algorithms are straightforward and often involve checking all possible solutions to a problem. They are typically simple to implement but may not be efficient for large inputs due to their high time complexity.
+
+#### Steps to Implement Brute-force Algorithms
+1. **Understand the Problem**: Clearly define what the problem is asking and what constitutes a valid solution.
+2. **Generate All Possible Solutions**: List out all potential solutions or combinations that could satisfy the problem constraints.
+3. **Check Each Solution**: For each generated solution, verify whether it meets the problem requirements.
+4. **Select the Best Solution**: Once all valid solutions are checked, select the one that best fits the criteria (e.g., the largest, smallest, most frequent, etc.).
+
+#### Example Application
+In the context of the original problem, where we need to find the number of distinct strings generated by cyclic shifts, a brute-force approach would involve generating all possible cyclic shifts and storing them in a set to ensure uniqueness.
+
+#### Time Complexity
+- **O(n^2)**: In the worst case, where n is the length of the string, generating all cyclic shifts and checking for uniqueness takes \( O(n \times n) \).
+
+#### Space Complexity
+- **O(n)**: Storing the set of unique cyclic shifts requires space proportional to the length of the string.
+
+#### Advantages
+- **Simplicity**: Easy to understand and implement.
+- **Guaranteed Correctness**: Ensures that all possible solutions are considered.
+
+#### Disadvantages
+- **Efficiency**: Can be slow for large inputs due to its quadratic time complexity.
+- **Scalability**: May not scale well with larger datasets.
+
+By understanding and implementing brute-force algorithms, you can tackle a wide range of problems, especially when more complex algorithms like dynamic programming or backtracking are not necessary.
+
+Algorithm 8:
+==================================================
+The algorithm used to solve the original problem is **Greedy**.
+
+### Tutorial on Greedy Algorithms
+
+A **greedy algorithm** makes the locally optimal choice at each stage with the hope of finding a global optimum. It is particularly useful when the problem exhibits the properties of **optimality** and **greedy-choice**.
+
+#### Key Concepts:
+1. **Optimality**: A solution is optimal if it satisfies the problem's requirements and is the best among all possible solutions.
+2. **Greedy Choice Property**: A globally optimal solution can be reached by making a locally optimal (or greedy) choice.
+
+#### Steps to Solve Problems Using Greedy Algorithms:
+1. **Identify the Problem**: Determine if the problem can be solved using a greedy approach. Check if the problem has the properties of optimality and greedy-choice.
+2. **Define the Greedy Rule**: Formulate a rule that allows you to make a locally optimal choice at each step.
+3. **Implement the Greedy Rule**: Apply the greedy rule iteratively until the solution is complete.
+4. **Verify the Solution**: Ensure that the solution obtained is indeed optimal.
+
+#### Example Application:
+For the original problem, the greedy approach involves checking if any character appears more than half the length of the string. If it does, it's impossible to rearrange the string such that no two adjacent characters are the same. If no character appears more than half the length of the string, a greedy construction can be attempted.
+
+Algorithm 9:
+==================================================
+The algorithm used to solve the original problem is **Greedy**. 
+
+### Tutorial on Greedy Algorithms
+
+A greedy algorithm makes the locally optimal choice at each step with the hope of finding a global optimum. This approach is often used when the problem can be broken down into smaller subproblems where the solution to the overall problem can be constructed from the solutions to the subproblems.
+
+#### Key Characteristics of Greedy Algorithms:
+1. **Local Optimal Choice**: At each step, the algorithm chooses the best option available at that moment, without considering future consequences.
+2. **No Backtracking**: Once a decision is made, it is not reconsidered. The algorithm moves forward based on the current state.
+3. **Feasibility**: The algorithm should ensure that the chosen local optimal choices lead to a feasible solution for the entire problem.
+
+#### Steps to Apply Greedy Algorithms:
+1. **Define the Problem**: Clearly understand the problem and identify the constraints and objectives.
+2. **Identify the Greedy Choice Property**: Ensure that making a locally optimal choice at each step leads to a globally optimal solution.
+3. **Implement the Algorithm**: Write the code to make the greedy choice at each step and verify its correctness.
+
+#### Example Application:
+For the original problem, the greedy choice property holds because choosing the minimum number of fruits that satisfy the ratio 1:2:4 at each step ensures the maximum total number of fruits used.
+
+By understanding and applying these principles, you can effectively use greedy algorithms to solve a wide range of optimization problems.
+
+Algorithm 10:
+==================================================
+The algorithm used to solve the original problem is **Brute-force**.
+
+### Tutorial on Brute-force Algorithm
+
+#### Overview
+Brute-force algorithms are straightforward and often involve checking all possible solutions to a problem. They are particularly useful when the solution space is small enough to be manageable or when no better algorithm is known.
+
+#### Steps to Implement Brute-force Algorithm
+1. **Identify the Solution Space**: Determine all possible solutions to the problem. For the given problem, the solution space is all pairs of factors (a, b) of n where a <= b.
+2. **Iterate Over All Possible Solutions**: Use nested loops or a single loop with a condition to ensure a <= b.
+3. **Check Each Solution**: For each pair (a, b), check if a * b == n and if the difference b - a is minimized.
+4. **Track the Best Solution**: Maintain a variable to keep track of the best solution found so far based on the criteria (minimum difference).
+
+#### Example Pseudocode
+```python
+def find_best_factors(n):
+    best_a, best_b = 1, n
+    min_diff = float('inf')
+    
+    # Iterate over all possible values of a
+    for a in range(1, int(n**0.5) + 1):
+        if n % a == 0:
+            b = n // a
+            diff = b - a
+            if diff < min_diff:
+                min_diff = diff
+                best_a, best_b = a, b
+    
+    return best_a, best_b
+```
+
+#### Complexity Analysis
+- **Time Complexity**: O(sqrt(n)) because we only iterate up to the square root of n.
+- **Space Complexity**: O(1) since we only use a few extra variables.
+
+This brute-force approach is efficient for the given constraints (1 ≤ n ≤ 10^6) and provides a clear and simple solution to the problem.
+
+Algorithm 11:
+==================================================
+<description><![CDATA[
+To solve the original problem, we can use a **Dynamic Programming** approach. Here’s a high-level tutorial on how to apply dynamic programming to solve similar problems:
+
+### High-Level Tutorial on Dynamic Programming
+
+#### Step 1: Define the State
+- **State**: In dynamic programming, the state is typically defined based on the problem's requirements. For the original problem, the state could be the number of flights made from Seattle to San Francisco and vice versa.
+
+#### Step 2: Define the Recurrence Relation
+- **Recurrence Relation**: This relation defines how to compute the state for a given input. For the original problem, the recurrence relation would involve counting the number of flights in each direction based on the input sequence.
+
+#### Step 3: Base Case
+- **Base Case**: Determine the initial conditions or base cases. For the original problem, the base case would be when no flights have been made yet.
+
+#### Step 4: Compute the Solution
+- **Compute the Solution**: Use the recurrence relation to compute the solution iteratively or recursively. For the original problem, iterate through the input sequence and update the counts of flights in each direction.
+
+#### Step 5: Optimize (if necessary)
+- **Optimization**: Look for ways to optimize the solution, such as using memoization or space optimization techniques. For the original problem, since the input size is small (up to 100), direct iteration is efficient.
+
+### Example Problem: Longest Increasing Subsequence
+- **State**: `dp[i]` represents the length of the LIS ending at index `i`.
+- **Recurrence Relation**: `dp[i] = max(dp[i], dp[j] + 1)` if `nums[i] > nums[j]`.
+- **Base Case**: `dp[i] = 1` for all `i`.
+- **Solution**: Iterate through the array and fill the `dp` array using the recurrence relation.
+- **Optimization**: No additional optimization needed for this problem.
+
+By following these steps, you can apply dynamic programming to solve various problems efficiently.
+
+Algorithm 12:
+==================================================
+The algorithm used to solve the original problem (finding the GCD of factorials) is **Divide-and-Conquer**.
+
+### Tutorial on Divide-and-Conquer Algorithm
+
+#### High-Level Explanation
+Divide-and-Conquer is a powerful algorithmic technique that involves breaking down a complex problem into smaller subproblems, solving those subproblems recursively, and combining their solutions to form the solution to the original problem. This approach is particularly useful when the problem can be naturally divided into independent subproblems.
+
+#### Steps to Apply Divide-and-Conquer
+1. **Divide**: Break the problem into smaller subproblems. In the case of finding the GCD of factorials, the division step might involve reducing the problem to finding the GCD of smaller factorials.
+2. **Conquer**: Solve the subproblems recursively. For the GCD of factorials, this would involve computing the GCD of the factorials of the smaller numbers.
+3. **Combine**: Combine the solutions of the subproblems to get the solution to the original problem. For the GCD of factorials, this would involve using properties of factorials and GCD to simplify the computation.
+
+#### Example Application
+For the GCD of \(A!\) and \(B!\):
+- If \(A > B\), then \(\text{GCD}(A!, B!) = B!\).
+- If \(A = B\), then \(\text{GCD}(A!, B!) = A!\).
+- If \(A < B\), then \(\text{GCD}(A!, B!) = A!\).
+
+By leveraging these properties, the problem can be simplified significantly, making the solution efficient.
+
+#### Complexity Analysis
+- **Time Complexity**: The time complexity of the GCD calculation using the Euclidean algorithm is \(O(\log \min(A, B))\). Since the factorial grows very fast, the overall complexity is dominated by the factorial computation, which is \(O(A \log A)\) or \(O(B \log B)\) depending on which is larger.
+- **Space Complexity**: The space complexity is \(O(1)\) for the GCD calculation, but the factorial computation requires additional space for storing intermediate results.
+
+This approach ensures that the problem is solved efficiently, even for large values of \(A\) and \(B\).
+
+Algorithm 13:
+==================================================
+The algorithm for the original problem can be solved using a combination of counting and tracking movements. Here's a high-level tutorial on how to approach similar problems:
+
+### Tutorial: Counting and Tracking Movements
+
+#### Problem Type:
+Problems involving sequences of moves or directions where you need to track positions or counts.
+
+#### Steps:
+1. **Initialize Counters**: Set up counters or dictionaries to keep track of the counts or positions.
+2. **Iterate Through Sequence**: Loop through the sequence of moves or commands.
+3. **Update Counters**: Update the counters based on the current move or command.
+4. **Check Conditions**: After processing the sequence, check conditions to determine the desired outcome (e.g., final position, maximum correct commands).
+5. **Return Result**: Return the result based on the conditions checked.
+
+#### Example Algorithms:
+- **Counting Moves**: Use a counter to track the number of each type of move.
+- **Tracking Positions**: Use a dictionary to map positions to their counts or indices.
+
+#### Key Points:
+- **Efficiency**: Ensure that the solution is efficient, especially for large inputs.
+- **Edge Cases**: Handle edge cases like empty sequences or invalid commands.
+- **Optimization**: Look for ways to optimize the solution, such as using space-time trade-offs.
+
+This approach is useful for problems where you need to analyze sequences of actions or movements and determine properties of the resulting state.
+
+Algorithm 14:
+==================================================
+The algorithm used to solve the original problem is **Greedy**.
+
+### Tutorial on Greedy Algorithms
+
+A **greedy algorithm** makes the locally optimal choice at each step with the hope of finding a global optimum. It is particularly useful for optimization problems where making the best choice at each step leads to an overall optimal solution.
+
+#### Key Characteristics:
+1. **Local Optima**: At each step, the algorithm chooses the best option available at that moment.
+2. **No Backtracking**: Once a decision is made, it is not reconsidered.
+3. **Feasibility**: The algorithm must ensure that the chosen local optima lead to a feasible solution.
+
+#### Steps to Solve Problems Using Greedy Algorithms:
+1. **Identify the Problem**: Determine if the problem can be solved by making a sequence of choices.
+2. **Define the Choice Function**: Identify what constitutes a "good" choice at each step.
+3. **Verify Feasibility**: Ensure that the sequence of choices leads to a valid solution.
+4. **Implement the Algorithm**: Write the code to implement the greedy strategy.
+
+#### Example Application:
+For the original problem, the greedy approach involves:
+- Calculating the distance between the original and target positions.
+- Determining if this distance can be achieved through a series of rotations.
+- Returning the minimum number of steps required.
+
+By focusing on the immediate best choice (rotating around a point on the circle), the greedy algorithm ensures an optimal solution.
+
+Algorithm 15:
+==================================================
+The algorithm used to solve the original problem (Vasya the Hipster) is **Greedy**.
+
+### Tutorial on Greedy Algorithms
+
+A greedy algorithm makes the locally optimal choice at each stage with the hope of finding a global optimum. This approach is often used when making decisions based on the immediate benefit without considering future consequences.
+
+#### Key Points:
+- **Local Optima**: At each step, the algorithm chooses the best option available at that moment.
+- **No Backtracking**: Once a decision is made, it is not reconsidered.
+- **Efficiency**: Greedy algorithms are generally efficient and easy to implement.
+
+#### Steps to Apply Greedy Algorithm:
+1. **Identify the Problem**: Determine if the problem can be broken down into smaller subproblems where the solution to each subproblem contributes to the overall solution.
+2. **Define the Choice Function**: Define a function that determines the best choice at each step.
+3. **Verify Correctness**: Ensure that the local choices lead to a global optimum. This might require proving the correctness of the algorithm.
+
+#### Example Application:
+For the Vasya the Hipster problem, the greedy approach works because:
+- **Reduction of Socks**: Each day, Vasya wears one red and one blue sock, reducing the count of each type by one.
+- **Maximizing Days**: By always choosing the pair of different socks, Vasya maximizes the number of days he can wear different socks.
+- **Remaining Days**: After running out of pairs, Vasya can only wear the remaining socks, which are of the same color.
+
+By following these steps, the greedy algorithm ensures that Vasya maximizes his days of wearing different socks and then uses the remaining socks optimally.
+
+Algorithm 16:
+==================================================
+The algorithm used to solve the original problem is **Dynamic Programming**.
+
+### Tutorial on Dynamic Programming
+
+Dynamic Programming (DP) is a method for solving complex problems by breaking them down into simpler subproblems and storing the results of these subproblems to avoid redundant calculations. It is particularly useful when the problem exhibits the properties of **optimal substructure** and **overlapping subproblems**.
+
+#### Key Concepts:
+1. **Optimal Substructure**: An optimal solution to the problem can be constructed from optimal solutions to its subproblems.
+2. **Overlapping Subproblems**: The problem contains a set of subproblems where the same subproblem is solved multiple times.
+
+#### Steps to Solve DP Problems:
+1. **Define the State**: Identify what information is needed to solve the problem. This often involves defining a state transition function.
+2. **Base Cases**: Determine the simplest cases that can be solved directly.
+3. **State Transition**: Formulate a relationship between the current state and previous states.
+4. **Memoization or Tabulation**: Use memoization (top-down approach) or tabulation (bottom-up approach) to store and reuse the results of subproblems.
+
+#### Example Application:
+For the shortest path problem described earlier, the state could be defined as the minimum cost to reach each cell `(i, j)` in the grid. The base case would be the starting cell, and the state transition would involve considering the costs of moving right and down from neighboring cells.
+
+By following these steps, you can systematically apply dynamic programming to a wide range of optimization problems.
+
+Algorithm 17:
+==================================================
+The algorithm used to solve the original problem is **Greedy**. 
+
+### Tutorial on Greedy Algorithms
+Greedy algorithms make the locally optimal choice at each step with the hope of finding a global optimum. Here’s how to apply a greedy approach to solve problems like the one described:
+
+1. **Identify the Problem**: Understand what the problem is asking and what the goal is. In this case, the goal is to minimize the total distance traveled by the friends.
+
+2. **Define the Optimal Substructure**: Break down the problem into smaller subproblems where the solution to the overall problem can be constructed from solutions to the subproblems. For the friends meeting problem, the optimal meeting point is the median of the three points.
+
+3. **Make a Greedy Choice**: At each step, choose the option that seems best at the moment. For the friends meeting problem, the best choice is to meet at the median point to minimize the total distance.
+
+4. **Verify the Choice**: Ensure that the greedy choice leads to an optimal solution. In this case, the median minimizes the sum of distances to all points.
+
+5. **Implement the Solution**: Write the code to implement the greedy choice. For the friends meeting problem, sort the points and pick the middle point as the meeting point.
+
+By following these steps, you can effectively apply a greedy algorithm to solve various optimization problems.
+
+Algorithm 18:
+==================================================
+The algorithm used to solve the original problem is **Dynamic Programming**.
+
+### Tutorial on Dynamic Programming
+
+Dynamic Programming (DP) is a method for solving complex problems by breaking them down into simpler subproblems and storing the results of these subproblems to avoid redundant calculations. This approach is particularly useful when the problem exhibits the properties of **optimal substructure** and **overlapping subproblems**.
+
+#### Key Concepts:
+1. **Optimal Substructure**: An optimal solution to the problem can be constructed from optimal solutions to its subproblems.
+2. **Overlapping Subproblems**: The problem contains a set of subproblems where the same subproblem may be encountered multiple times.
+
+#### Steps to Solve Problems Using Dynamic Programming:
+1. **Define the State**: Identify the state variables that define the subproblems. These variables should capture the essential information needed to solve the problem.
+2. **Base Cases**: Determine the base cases, which are the simplest instances of the problem that can be solved directly.
+3. **Recursive Relation**: Formulate a recursive relation that expresses the solution to a problem in terms of solutions to smaller subproblems.
+4. **Memoization or Tabulation**: Use memoization (top-down approach) or tabulation (bottom-up approach) to store the results of subproblems and avoid redundant calculations.
+5. **Initialization**: Initialize the DP table or array with the base cases.
+6. **Compute the Solution**: Fill the DP table or array according to the recursive relation.
+7. **Extract the Result**: Use the stored results to construct the final solution.
+
+Dynamic Programming is particularly effective for problems that involve optimization, such as finding the longest increasing subsequence, shortest path problems, and many others. By leveraging the optimal substructure and overlapping subproblems, dynamic programming can significantly reduce the time complexity compared to naive recursive approaches.
+
+Algorithm 19:
+==================================================
+The algorithm for solving the original problem involves dynamic programming. Here is a high-level tutorial on how to approach such problems:
+
+### Dynamic Programming Tutorial
+
+Dynamic programming is a method for solving complex problems by breaking them down into simpler subproblems and storing the results of these subproblems to avoid redundant calculations. It is particularly useful when the problem exhibits the properties of **optimal substructure** and **overlapping subproblems**.
+
+#### Key Concepts:
+1. **Optimal Substructure**: A problem has optimal substructure if an optimal solution can be constructed from optimal solutions of its subproblems.
+2. **Overlapping Subproblems**: A problem has overlapping subproblems if the same subproblem is solved multiple times.
+
+#### Steps to Solve a Dynamic Programming Problem:
+1. **Define the State**: Determine what information is needed to solve the problem. This often involves defining a state variable that captures the essence of the subproblem.
+2. **Base Cases**: Identify the simplest cases of the problem and solve them directly.
+3. **Recursive Relation**: Formulate a relation between the states. This relation should express the solution to a larger problem in terms of solutions to smaller subproblems.
+4. **Memoization or Tabulation**: Use either memoization (top-down approach) or tabulation (bottom-up approach) to store the results of subproblems and avoid redundant calculations.
+5. **Initialization and Iteration**: Initialize the base cases and iterate over the states to fill the table or perform recursive calls.
+
+#### Example Application:
+- **Longest Increasing Subsequence (LIS)**: The state could be defined as `dp[i]`, which represents the length of the LIS ending at index `i`. The recursive relation would involve checking all previous elements to see if they can form an increasing subsequence.
+- **Interval Merging**: The state could be defined as the current interval being processed, and the recursive relation would involve checking if the current interval overlaps with the last interval in the merged list.
+- **Longest Substring Without Repeating Characters**: The state could be defined as the current character and the left boundary of the current window. The recursive relation would involve expanding the window if the character is not repeated.
+
+By following these steps, you can systematically apply dynamic programming to a wide range of problems, including the ones described above.
+
+Algorithm 20:
+==================================================
+The algorithm for the original problem involves counting contiguous substrings that result in a net zero movement. This can be approached using a combination of prefix sums and hash maps to efficiently count valid substrings.
+
+### Tutorial: Using Prefix Sums and Hash Maps
+
+#### Problem Type:
+This problem can be solved using a combination of prefix sums and hash maps. The idea is to use prefix sums to keep track of the net movement at each position and use a hash map to count how many times each net movement has occurred.
+
+#### Steps:
+1. **Initialize Variables**:
+   - `prefix_sum`: A list to store the cumulative net movement up to each position.
+   - `count_map`: A dictionary to store the frequency of each net movement.
+   - `result`: A variable to store the number of valid substrings.
+
+2. **Calculate Prefix Sums**:
+   - Traverse the string and update the `prefix_sum` array based on the current command.
+   - For example, 'U' increments the prefix sum by 1, 'D' decrements it by 1, and 'L'/'R' do not change it since they cancel each other out in pairs.
+
+3. **Count Valid Substrings**:
+   - Use a hash map to keep track of the frequency of each prefix sum.
+   - For each prefix sum, check if there is a previous prefix sum that results in a net zero movement when subtracted from the current prefix sum.
+   - Increment the result by the frequency of such prefix sums.
+
+4. **Return Result**:
+   - After processing all commands, return the result.
+
+#### Example:
+For the input "URLLDR":
+- Calculate prefix sums: [0, 1, 0, -1, -2, -1]
+- Count valid substrings: "RL" (index 2 to 3), "RL" (index 4 to 5), "RL" (index 2 to 5)
+- Result: 2
+
+This approach ensures that we efficiently count all valid substrings in linear time, making it suitable for large inputs.
+
+Algorithm 21:
+==================================================
+The algorithm used to solve the original problem is **Dynamic Programming**.
+
+### Tutorial on Dynamic Programming
+
+Dynamic Programming (DP) is a method for solving complex problems by breaking them down into simpler subproblems and storing the results of these subproblems to avoid redundant calculations. DP is particularly useful when the problem exhibits the properties of **optimal substructure** and **overlapping subproblems**.
+
+#### Key Concepts:
+1. **Optimal Substructure**: An optimal solution to the problem can be constructed from optimal solutions to its subproblems.
+2. **Overlapping Subproblems**: The same subproblems are solved multiple times in a naive recursive approach, leading to inefficiency.
+
+#### Steps to Solve Problems Using DP:
+1. **Define the State**: Identify what information is needed to make a decision at each step. This is often represented as a state variable.
+2. **Base Cases**: Determine the simplest cases where the answer is known without further computation.
+3. **Recursive Relation**: Formulate a relation between the current state and previous states.
+4. **Memoization or Tabulation**: Store the results of subproblems to avoid recomputation. Memoization uses a top-down approach with recursion, while tabulation uses a bottom-up approach with iteration.
+5. **Initialization**: Set up the initial conditions for the DP table or memoization array.
+6. **Compute the Solution**: Fill the DP table or memoization array according to the recursive relation.
+7. **Extract the Result**: Use the stored results to construct the final solution.
+
+#### Example Application:
+For the original problem, we can define a DP table where `dp[i]` represents the maximum number of offices that can have unique lucky numbers of length `i`. The recursive relation can be derived from considering whether to include a digit `7` or `8` at the current position.
+
+By following these steps, you can effectively apply dynamic programming to solve a wide range of optimization and counting problems.
+
+Algorithm 22:
+==================================================
+The algorithm used to solve the original problem is **Dynamic Programming**.
+
+### Tutorial on Dynamic Programming
+
+Dynamic Programming (DP) is a method for solving complex problems by breaking them down into simpler subproblems and storing the results of these subproblems to avoid redundant calculations. It is particularly useful when the problem exhibits the properties of **optimal substructure** and **overlapping subproblems**.
+
+#### Key Concepts:
+1. **Optimal Substructure**: An optimal solution to the problem can be constructed from optimal solutions to its subproblems.
+2. **Overlapping Subproblems**: The same subproblems are solved multiple times in a recursive approach, leading to inefficiency.
+
+#### Steps to Solve Problems Using DP:
+1. **Define the State**: Identify what information needs to be stored at each state. This is often represented as a 2D or 1D array.
+2. **Base Cases**: Determine the initial conditions or base cases for the DP table.
+3. **Recursive Relation**: Formulate a relation between the current state and previous states.
+4. **Fill the DP Table**: Use the recursive relation to fill the DP table from the base cases up to the final state.
+5. **Result Extraction**: Extract the result from the DP table.
+
+#### Example Application:
+For the original problem, we can define the state as the number of bricks painted both red and pink up to a certain brick number. We use a DP array to store the count of such bricks, updating it based on the given rules for painting.
+
+### High-Level Generic Tutorial:
+1. **Identify the Problem Type**: Determine if the problem can be broken down into smaller subproblems and if the solutions to these subproblems overlap.
+2. **Define the State**: Clearly define what information needs to be stored at each state.
+3. **Formulate the Recursive Relation**: Express the solution to the current state in terms of solutions to previous states.
+4. **Implement the DP Table**: Use a suitable data structure (e.g., array, matrix) to store the results of subproblems.
+5. **Optimize Space**: If possible, optimize space complexity by using iterative approaches instead of recursion.
+6. **Extract the Result**: Retrieve the final result from the DP table.
+
+By following these steps, you can effectively apply dynamic programming to solve a wide range of optimization and counting problems.
+
+Algorithm 23:
+==================================================
+The algorithm used to solve the original problem is **Backtracking**. 
+
+### Tutorial on Backtracking
+
+Backtracking is a general algorithm for finding all (or some) solutions to computational problems, notably constraint satisfaction problems, that incrementally builds candidates to the solutions and abandons a candidate ("backtracks") as soon as it determines that the candidate cannot possibly be completed to a valid solution.
+
+#### Key Concepts:
+1. **State Representation**: Represent the state of the problem using variables or data structures.
+2. **Base Case**: Define the base case(s) where the problem is solved.
+3. **Recursive Case**: Define the recursive steps to explore possible solutions.
+4. **Pruning**: Use conditions to prune branches that cannot lead to a solution.
+
+#### Steps to Implement Backtracking:
+1. **Initialize State**: Set up the initial state of the problem.
+2. **Explore Possibilities**: Use recursion to explore all possible states.
+3. **Check Validity**: At each step, check if the current state is valid.
+4. **Update State**: Update the state based on the current decision.
+5. **Backtrack**: If a dead-end is reached, backtrack to the previous state and try another possibility.
+6. **Solution Found**: When a valid solution is found, record it and continue searching for other solutions.
+
+#### Example Application:
+For the problem of counting distinct islands, the backtracking approach involves exploring all possible paths from each land cell, marking visited cells, and recording the path taken. This ensures that all possible island shapes are explored and recorded, allowing for the identification of distinct islands.
+
+By understanding these concepts and steps, you can apply backtracking to a wide range of problems involving exploration of all possible solutions.
+
+Algorithm 24:
+==================================================
+The algorithm used to solve the original problem is **Dynamic Programming**.
+
+### Tutorial on Dynamic Programming
+
+Dynamic Programming (DP) is a method for solving complex problems by breaking them down into simpler subproblems and utilizing the fact that the optimal solution to the overall problem depends upon the optimal solution to its subproblems. Here’s a high-level guide on how to approach DP problems:
+
+1. **Identify the Subproblems**: Break the problem into smaller, manageable subproblems. Often, these subproblems are defined by some state variables.
+
+2. **Define the State**: Determine what information is needed to solve each subproblem. This is often represented as a state variable.
+
+3. **Recurrence Relation**: Formulate a relationship between the states. This relation should express the solution to a larger problem in terms of solutions to smaller subproblems.
+
+4. **Base Cases**: Identify the simplest cases of the problem that can be solved directly without further decomposition.
+
+5. **Optimal Substructure**: Ensure that the problem exhibits optimal substructure, meaning that the optimal solution to the problem can be constructed from optimal solutions to its subproblems.
+
+6. **Memoization or Tabulation**: Use memoization (top-down approach) or tabulation (bottom-up approach) to store the results of subproblems to avoid redundant calculations.
+
+7. **Initialization and Iteration**: Initialize the base cases and iteratively build up the solution to the main problem using the recurrence relation.
+
+8. **Result Extraction**: Extract the final result from the computed table or memoized values.
+
+Dynamic Programming is particularly useful for optimization problems where the goal is to find the best solution among many possible ones. It is widely applicable in various fields such as computer science, operations research, and economics.
+
+Algorithm 25:
+==================================================
+The algorithm used to solve the original problem is **Greedy**.
+
+### Tutorial on Greedy Algorithms
+
+A greedy algorithm makes the locally optimal choice at each step with the hope of finding a global optimum. This approach is particularly useful when the problem exhibits the properties of **greedy-choice property** and **optimal substructure**.
+
+#### Key Concepts:
+- **Greedy Choice Property**: A globally optimal solution can be reached by making a locally optimal (or greedy) choice.
+- **Optimal Substructure**: An optimal solution to the problem contains optimal solutions to its subproblems.
+
+#### Steps to Implement a Greedy Algorithm:
+1. **Identify the Greedy Choice**: Determine the best immediate decision that seems to lead to a good solution.
+2. **Make the Choice**: Implement the choice in your algorithm.
+3. **Verify the Choice**: Ensure that the choice leads to a valid solution and does not violate any constraints.
+4. **Solve Subproblems**: Solve the remaining subproblems recursively or iteratively.
+5. **Combine Solutions**: Combine the solutions of the subproblems to form the final solution.
+
+#### Example Application:
+For the original problem, the greedy choice is to buy the most cost-effective option at each step. If the cost of an m-ride ticket is cheaper than buying individual rides, prefer to buy the m-ride ticket. Otherwise, buy individual rides.
+
+### When to Use Greedy Algorithms:
+- Problems where the optimal solution can be built from optimal solutions to smaller subproblems.
+- Problems where the local optimal choices lead to a global optimal solution.
+- Problems with a well-defined "greedy" strategy that can be applied iteratively.
+
+### Common Pitfalls:
+- Not all problems can be solved using a greedy approach. Some problems may require dynamic programming or other techniques.
+- Greedy algorithms do not always guarantee the optimal solution, especially in problems with overlapping subproblems or complex dependencies.
+
+Algorithm 26:
+==================================================
+The algorithm used to solve the original problem is **Greedy**. 
+
+### Tutorial on Greedy Algorithms
+
+A greedy algorithm is a simple, intuitive algorithm used in optimization problems. The key idea is to make the locally optimal choice at each step with the hope of finding a global optimum. Here’s how to apply it to the problem of maximizing the number by swapping digits:
+
+1. **Understand the Problem**: The goal is to maximize the number by making at most k swaps. Each swap involves exchanging two adjacent digits.
+
+2. **Greedy Choice Property**: At each step, choose the best immediate option available. In this case, always try to replace the current digit with a larger one if possible.
+
+3. **Implementation Steps**:
+   - Convert the number into a list of digits.
+   - Iterate through the digits and use a stack to keep track of the digits in the resulting number.
+   - For each digit, if the stack is not empty and the top of the stack is smaller than the current digit, pop the stack until the condition is no longer met or the stack is empty.
+   - Push the current digit onto the stack.
+   - After processing all digits, if there are still swaps left, remove the last digit from the stack until k becomes zero.
+   - Convert the stack back to a string and return as an integer.
+
+4. **Optimization**: This approach ensures that at each step, the best possible digit is placed in the correct position, leading to the maximum possible number.
+
+By following these steps, you can efficiently solve the problem using a greedy strategy.
+
+Algorithm 27:
+==================================================
+The algorithm used to solve the original problem is **Greedy**.
+
+### Tutorial on Greedy Algorithms
+
+Greedy algorithms are a class of algorithms that make the locally optimal choice at each step with the hope of finding a global optimum. They are particularly useful when the problem can be broken down into smaller subproblems, and the solution to the overall problem can be constructed from the solutions to these subproblems.
+
+#### Key Characteristics of Greedy Algorithms:
+1. **Local Optimal Choice**: At each step, the algorithm makes the choice that seems best at the moment, without considering the future consequences.
+2. **No Backtracking**: Once a decision is made, it is not reconsidered or reversed.
+3. **Feasibility**: The algorithm should be able to construct a feasible solution to the problem.
+
+#### Steps to Apply a Greedy Algorithm:
+1. **Define the Problem**: Clearly define what the problem is and what constitutes a valid solution.
+2. **Identify the Greedy Choice Property**: Determine if the problem exhibits the property that a globally optimal solution can be obtained by making a locally optimal (greedy) choice.
+3. **Make the Greedy Choice**: Implement the greedy choice in your algorithm.
+4. **Verify Correctness**: Prove that the greedy choice leads to a globally optimal solution or use a counterexample to show why it might fail.
+
+#### Example Application:
+For the original problem, the greedy approach involves calculating the total amount of each resource (drink, limes, salt) available and then determining the minimum number of toasts that can be made based on these resources. This is done by dividing the total amount of each resource by the required amount per toast and taking the minimum of these values.
+
+By following these steps, you can apply a greedy algorithm to solve various optimization problems efficiently.
+
+Algorithm 28:
+==================================================
+The algorithm used to solve the original problem is **Divide-and-conquer**.
+
+### Tutorial on Divide-and-Conquer Algorithms
+
+Divide-and-conquer is a powerful algorithmic technique that involves breaking down a complex problem into smaller subproblems, solving those subproblems recursively, and then combining their solutions to form the solution to the original problem. Here’s a high-level guide on how to apply this technique:
+
+1. **Divide**: Break the problem into smaller subproblems that are similar to the original but smaller in size. This division continues until the subproblems become simple enough to be solved directly.
+
+2. **Conquer**: Solve the subproblems recursively. If the subproblems are small enough, solve them directly.
+
+3. **Combine**: Combine the solutions of the subproblems to form the solution to the original problem. This often involves merging or aggregating the results of the subproblems.
+
+### Example Application to the Original Problem
+
+In the context of the original problem, where we need to check if a watermelon can be divided into two even parts, we can use a divide-and-conquer approach by checking if the watermelon's weight minus any even number (starting from 2) results in another even number. However, a simpler and more direct approach would be to check if the weight is even, as any even number can be split into two even parts.
+
+This problem, however, can also be solved using a **Greedy** approach, which is more straightforward and efficient. The greedy approach checks if the weight is even and directly returns the result without further division.
+
+### Time Complexity
+
+- **Divide-and-Conquer**: The time complexity depends on the specific problem and how the subproblems are divided. In the worst case, it can be \(O(n \log n)\) for problems like sorting or \(O(n^2)\) for problems like matrix multiplication.
+- **Greedy**: The time complexity is typically \(O(1)\) since it involves a single check.
+
+### Space Complexity
+
+- **Divide-and-Conquer**: Can be \(O(\log n)\) due to the recursion stack.
+- **Greedy**: Typically \(O(1)\) as it does not require additional space beyond the input.
+
+By understanding these techniques, you can choose the most appropriate method based on the problem requirements and constraints.
+
+Algorithm 29:
+==================================================
+The algorithm used to solve this problem is **Two-Pointer Technique**. This approach is efficient for comparing two strings where one string is a subset of the other, maintaining the order of characters.
+
+### Tutorial on Two-Pointer Technique
+
+#### Overview
+The two-pointer technique is a method used to solve problems involving arrays or strings where you need to find pairs or subarrays that meet certain conditions. It works by using two pointers that traverse the data structure simultaneously, often in opposite directions.
+
+#### Steps to Implement Two-Pointer Technique
+1. **Initialize Pointers**: Start by initializing two pointers. One pointer typically starts at the beginning of the array or string, and the other at the end (or vice versa).
+2. **Move Pointers**: Depending on the condition, move the pointers towards each other. For example, if you are looking for a pair of elements that sum up to a specific value, you might move the left pointer to the right and the right pointer to the left.
+3. **Check Conditions**: At each step, check if the current state of the pointers meets the required condition. If it does, update the result accordingly.
+4. **Return Result**: Once the pointers meet or cross each other, return the result based on the conditions checked during the traversal.
+
+#### Example Application
+In the context of the problem described, the two-pointer technique is used to check if the input string `s` can be transformed into the string "hello" by deleting some characters. The pointers are initialized to the start of both strings, and they move through the input string `s` while checking if the characters match the corresponding characters in the target string "hello".
+
+#### Complexity Analysis
+- **Time Complexity**: O(n), where n is the length of the input string `s`. Each character in `s` is processed at most once.
+- **Space Complexity**: O(1), as no additional space is used other than the pointers.
+
+This technique is particularly useful when dealing with problems that require linear time complexity and do not involve sorting or complex data structures.
