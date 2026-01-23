@@ -47,7 +47,7 @@ To collect retrieval agent training data, run:
 
 ```bash
 python src/main.py \
-    --track retrieval \
+    --track traj_ret \
     --strategy MapCoderRPC \
     --ret Qwen32B \
     --plan Qwen32B \
@@ -57,7 +57,7 @@ python src/main.py \
     --dataset xCodeEvalTrain
 ```
 
-The tracked data will be saved to `./outputs/tracks/tracked_rpc_supervisor.jsonl` or `./outputs/trajectory/retrieval.jsonl`.
+The tracked data will be saved to `./outputs/trajectory/traj_ret.jsonl`.
 
 ### Debugging Dataset Collection
 
@@ -65,7 +65,7 @@ To collect debugging agent training data, run:
 
 ```bash
 python src/main.py \
-    --track debugging \
+    --track traj_debug \
     --strategy MapCoder \
     --ret Qwen7B \
     --plan Qwen7B \
@@ -75,7 +75,7 @@ python src/main.py \
     --dataset xCodeEvalTrain
 ```
 
-The tracked data will be saved to `./outputs/tracks/tracked_debugging.jsonl` or `./outputs/trajectory/debugging.jsonl`.
+The tracked data will be saved to `./outputs/trajectory/traj_debug.jsonl`.
 
 ### Planning and Coding Dataset Collection
 
@@ -83,7 +83,7 @@ To collect planning and coding agent training data using supervisor-guided refin
 
 ```bash
 python src/main.py \
-    --track planning_coding \
+    --track traj_plan_code_supervised \
     --strategy RPC_Supervisor \
     --ret Qwen7B \
     --plan Qwen7B \
@@ -93,33 +93,11 @@ python src/main.py \
     --dataset xCodeEvalTrain
 ```
 
-The supervisor model (DeepSeek-V3) will analyze failures, identify responsible agents, and provide targeted feedback. The tracked data will be saved to `./outputs/trajectory/planning_coding.jsonl`.
+The supervisor model (DeepSeek-V3) will analyze failures, identify responsible agents, and provide targeted feedback. The tracked data will be saved to `./outputs/trajectory/traj_plan_code_supervised.jsonl`.
 
 ### Dataset Extraction
 
-The collected datasets are stored in JSONL format with the following structure:
-
-```json
-{
-    "problem": "...",
-    "retrieval": "...",
-    "planning": "...",
-    "coding": "...",
-    "debugging": "...",
-    "passed": true/false
-}
-```
-
-To extract and prepare datasets for training:
-
-1. **Filter by pass status**: Only keep trajectories where `passed: true` to ensure quality
-2. **Extract agent-specific data**: 
-   - Retrieval: Extract `retrieval` field
-   - Planning: Extract `planning` field (for plan generation) and confidence scores
-   - Coding: Extract `coding` field
-   - Debugging: Extract `debugging` field
-
-Example extraction scripts are available in the repository for converting tracked data into training-ready formats.
+TBD
 
 ## Training
 
@@ -201,7 +179,6 @@ MapCoder-Lite achieves the following results on competitive programming benchmar
 Key improvements:
 - **Format failures eliminated**: 29 → 0 on xCodeEval
 - **Memory efficiency**: 4× reduction in GPU memory usage
-- **Speed**: 4× faster token generation compared to 32B models
 - **Performance gap**: Within 6 points of 32B MapCoder baseline
 
 ## Citation
@@ -210,8 +187,8 @@ If you use MapCoder-Lite in your research, please cite:
 
 ```bibtex
 @article{lee2025mapcoderlite,
-  title={MapCoder-Lite: Squeezing Multi-Agent Coding into a Single Small LLM},
-  author={Lee, Woongkyu and Cho, Junhee and Choi, Jungwook},
+  title={MapCoder-Lite: Distilling Multi-Agent Coding into a Single Small LLM},
+  author={Woongkyu Lee and Junhee Cho and Jungwook Choi},
   journal={arXiv preprint arXiv:2509.17489},
   year={2025}
 }
